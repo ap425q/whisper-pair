@@ -136,11 +136,7 @@ Therefore, if the victim has never connected their accessory to an Android devic
 
 ## 💥 Impact
 
-WhisperPair is **not an isolated issue**. Research shows that multiple devices, vendors, and chipsets are affected. These vulnerable devices passed both:
-
-- ✅ Manufacturers' quality assurance tests
-- ✅ Google's Fast Pair certification process
-
+WhisperPair is **not an isolated issue**. Research shows that multiple devices, vendors, and chipsets are affected.
 This demonstrates a **systemic failure rather than individual developer error**. Insecure implementations reached the market at scale, showing a chain of compliance failures across three levels:
 
 | Level | Status |
