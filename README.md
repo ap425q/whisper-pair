@@ -72,46 +72,7 @@ However, **many devices fail to enforce this check in practice**, allowing unaut
 
 ### Key-Based Pairing Protocol
 
-```
-Normal Flow (Secure):
-┌──────────────┐                                    ┌──────────────┐
-│    Seeker    │                                    │   Provider   │
-│   (Phone)    │                                    │   (Earbuds)  │
-└──────┬───────┘                                    └──────┬───────┘
-       │                                                   │
-       │   1. Check: Is device in pairing mode?            │
-       │      └─► YES: Proceed                     ◄───────│
-       │      └─► NO:  REJECT (specification)              │
-       │                                                   │
-       │   2. Encrypted KBP Request (ECDH + AES)           │
-       │─────────────────────────────────────────────────►│
-       │                                                   │
-       │   3. Encrypted KBP Response + BR/EDR Address      │
-       │◄─────────────────────────────────────────────────│
-       │                                                   │
-       │   4. BR/EDR Bonding                               │
-       │◄────────────────────────────────────────────────►│
-       └───────────────────────────────────────────────────┘
-
-Attack Flow (WhisperPair):
-┌──────────────┐                                    ┌──────────────┐
-│   Attacker   │                                    │   Provider   │
-│   (Laptop)   │                                    │   (Earbuds)  │
-└──────┬───────┘                                    └──────┬───────┘
-       │                                                   │
-       │   1. Pairing mode check?                          │
-       │      └─► SKIPPED (vulnerability!)         ◄───────│
-       │                                                   │
-       │   2. PLAINTEXT KBP Request (no encryption)        │
-       │─────────────────────────────────────────────────►│
-       │      ↑ Device should reject but ACCEPTS!          │
-       │                                                   │
-       │   3. KBP Response + Bonding initiated             │
-       │◄────────────────────────────────────────────────►│
-       │                                                   │
-       │   🔴 ATTACKER NOW CONTROLS THE DEVICE             │
-       └───────────────────────────────────────────────────┘
-```
+![diagram](/images/diagram.png)
 
 ### KBP Request Format
 
